@@ -605,6 +605,14 @@ class InteractWordV2Message:
     """时间戳"""
     msg_type: int = 0
     """`{1: '进入', 2: '关注了', 3: '分享了', 4: '特别关注了', 5: '互粉了', 6: '为主播点赞了'}`"""
+    medal_target_id: int = 0
+    """粉丝勋章对应的主播ID，没有勋章则为0"""
+    medal_name: str = ''
+    """粉丝勋章名"""
+    medal_level: int = 0
+    """粉丝勋章等级"""
+    wealth_level: int = 0
+    """荣耀等级"""
 
     @classmethod
     def from_command(cls, data: dict):
@@ -615,4 +623,8 @@ class InteractWordV2Message:
             face=proto.uinfo.base.face,
             timestamp=proto.timestamp,
             msg_type=proto.msg_type,
+            medal_target_id=proto.fans_medal.target_id,
+            medal_name=proto.fans_medal.medal_name,
+            medal_level=proto.fans_medal.medal_level,
+            wealth_level=proto.uinfo.wealth.level,
         )

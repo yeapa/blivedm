@@ -25,8 +25,21 @@ class InteractWordV2UserBaseInfo(pb_msg.BaseMessage):
 
 
 @dataclasses.dataclass
+class InteractWordV2WealthInfo(pb_msg.BaseMessage):
+    level: Annotated[int, pb_anno.Field(1)] = 0
+
+
+@dataclasses.dataclass
 class InteractWordV2UserInfo(pb_msg.BaseMessage):
     base: Annotated[InteractWordV2UserBaseInfo, pb_anno.Field(2)] = dataclasses.field(default_factory=InteractWordV2UserBaseInfo)
+    wealth: Annotated[InteractWordV2WealthInfo, pb_anno.Field(4)] = dataclasses.field(default_factory=InteractWordV2WealthInfo)
+
+
+@dataclasses.dataclass
+class InteractWordV2FansMedal(pb_msg.BaseMessage):
+    target_id: Annotated[int, pb_anno.Field(1)] = 0
+    medal_level: Annotated[int, pb_anno.Field(2)] = 0
+    medal_name: Annotated[str, pb_anno.Field(3)] = ''
 
 
 @dataclasses.dataclass
@@ -37,6 +50,7 @@ class InteractWordV2(pb_msg.BaseMessage):
     # msg_type: Annotated[InteractWordV2MsgType, pb_anno.Field(5)] = InteractWordV2MsgType.Unknown
     msg_type: Annotated[int, pb_anno.Field(5)] = 0
     timestamp: Annotated[int, pb_anno.Field(7)] = 0
+    fans_medal: Annotated[InteractWordV2FansMedal, pb_anno.Field(9)] = dataclasses.field(default_factory=InteractWordV2FansMedal)
     uinfo: Annotated[InteractWordV2UserInfo, pb_anno.Field(22)] = dataclasses.field(default_factory=InteractWordV2UserInfo)
 
 
